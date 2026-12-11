@@ -19,11 +19,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.ContentCut
-import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.material.icons.automirrored.filled.DriveFileMove
+import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.DriveFileRenameOutline
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
@@ -515,7 +515,7 @@ fun FileManagerContent(onRunScript: (String) -> Unit) {
                             },
                         ) {
                             Icon(
-                                Icons.Filled.ContentPaste,
+                                Icons.Filled.Save,
                                 contentDescription = stringResource(R.string.file_paste),
                             )
                         }
@@ -661,7 +661,7 @@ fun FileManagerContent(onRunScript: (String) -> Unit) {
                                         DropdownMenuItem(
                                             text = { Text(stringResource(R.string.file_move)) },
                                             leadingIcon = {
-                                                Icon(Icons.Filled.ContentCut, contentDescription = null)
+                                                Icon(Icons.AutoMirrored.Filled.DriveFileMove, contentDescription = null)
                                             },
                                             onClick = {
                                                 menuEntry = null
@@ -672,7 +672,7 @@ fun FileManagerContent(onRunScript: (String) -> Unit) {
                                             text = { Text(stringResource(R.string.file_rename)) },
                                             leadingIcon = {
                                                 Icon(
-                                                    Icons.Filled.DriveFileRenameOutline,
+                                                    Icons.Filled.Edit,
                                                     contentDescription = null,
                                                 )
                                             },
