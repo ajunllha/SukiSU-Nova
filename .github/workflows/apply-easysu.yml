@@ -1,0 +1,21 @@
+name: Apply StarSU
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kaer-custom
+      - name: Apply patch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git apply .easysu/easysu.patch
+          rm -rf .easysu
+          git add -A
+          git commit -m "StarSU: apply custom source"
+          git push origin kaer-custom
