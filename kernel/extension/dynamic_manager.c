@@ -48,7 +48,8 @@ static __u32 dynamic_manager_count;
 
 bool ksu_manager_enabled(void)
 {
-    return READ_ONCE(dynamic_manager_enabled);
+    /* StarSU: dynamic/multi-manager disabled, kernel only recognizes our manager. */
+    return false;
 }
 
 static bool hash_valid(const char *hash)

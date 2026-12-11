@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#FFFFFFFF</color>
+    <color name="ic_launcher_background">#FFC9D8EE</color>
     <color name="ic_launcher_alt_foreground">#FF1E110D</color>
     <color name="ic_launcher_zako_foreground">#FF1E110D</color>
     <color name="ic_launcher_foreground">#FF1E110D</color>
     <color name="ic_splash_background">#FFF5F5F5</color>
+    <color name="ic_modules_background">#FFC9D8EE</color>
+    <color name="ic_settings_background">#FFC9D8EE</color>
+    <color name="ic_superuser_background">#FFC9D8EE</color>
 </resources>

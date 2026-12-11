@@ -13,7 +13,7 @@ val androidSourceCompatibility = rootProject.extra["androidSourceCompatibility"]
 val androidTargetCompatibility = rootProject.extra["androidTargetCompatibility"] as JavaVersion
 
 android {
-    namespace = "com.sukisu.nova.ai.api"
+    namespace = "com.kaer.starsu.ai.api"
 
     compileSdk {
         version =
