@@ -10,12 +10,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: kaer-custom
-      - name: Apply patch
+      - name: Copy workflow files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git apply .easysu/easysu.patch
-          rm -rf .easysu
-          git add -A
-          git commit -m "StarSU: apply custom source"
+          for f in ci.yml build-lkm.yml ddk-lkm.yml ksuinit.yml builtzygisk.yml ksud.yml manager.yml; do
+            cp "starsu-wf/$f" ".github/workflows/$f"
+          done
+          git add .github/workflows/ci.yml .github/workflows/build-lkm.yml .github/workflows/ddk-lkm.yml .github/workflows/ksuinit.yml .github/workflows/builtzygisk.yml .github/workflows/ksud.yml .github/workflows/manager.yml
+          git commit -m "StarSU: update workflows for GitHub Actions"
           git push origin kaer-custom
