@@ -76,7 +76,9 @@ jobs:
           set -eux
           SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
-          "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0" "ndk;29.0.14206865" "cmake;4.1.2" || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0" "ndk;29.0.14206865" "cmake;4.1.2" || "$SDK/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" || true
+          BT=$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)
+          echo "$BT" >> "$GITHUB_PATH"
           echo "ANDROID_NDK_HOME=$SDK/ndk/29.0.14206865" >> "$GITHUB_ENV"
 
       - name: Set artifact name
