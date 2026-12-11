@@ -41,7 +41,6 @@ jobs:
         # reference matrix values.
         target: ${{ fromJson(inputs.targets_json) }}
     runs-on: ubuntu-latest
-    env:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
