@@ -321,7 +321,7 @@ private fun ActiveStatusCard(
                 if (cardImagePainter != null) {
                     Modifier.drawPainterCover(cardImagePainter)
                 } else {
-                    Modifier.easySuSeaCard(R.drawable.easysu_card_sea_1, HeroShape, photoAlpha = 0.88f)
+                    Modifier.easySuSeaCard(R.drawable.easysu_card_sea_1, HeroShape, photoAlpha = 0.32f, scrimTop = 0.04f, scrimBottom = 0.20f)
                 }
             ),
         color = Color.Transparent,
@@ -410,7 +410,7 @@ private fun InactiveStatusCard(
     val accentColor = MaterialTheme.colorScheme.error
 
     Surface(
-        modifier = Modifier.fillMaxWidth().easySuSeaCard(R.drawable.easysu_card_sea_2, HeroShape, photoAlpha = 0.88f),
+        modifier = Modifier.fillMaxWidth().easySuSeaCard(R.drawable.easysu_card_sea_2, HeroShape, photoAlpha = 0.32f, scrimTop = 0.04f, scrimBottom = 0.20f),
         color = Color.Transparent,
         contentColor = Color.White,
         shape = HeroShape,
@@ -559,7 +559,7 @@ private fun StatTile(
     if (onClick != null) {
         Surface(
             onClick = onClick,
-            modifier = modifier.easySuSeaCard(seaRes, TileShape),
+            modifier = modifier.easySuSeaCard(seaRes, TileShape, scrimTop = 0.04f, scrimBottom = 0.20f, photoAlpha = 0.32f),
             shape = TileShape,
             color = Color.Transparent,
             contentColor = Color.White,
@@ -567,7 +567,7 @@ private fun StatTile(
         )
     } else {
         Surface(
-            modifier = modifier.easySuSeaCard(seaRes, TileShape),
+            modifier = modifier.easySuSeaCard(seaRes, TileShape, scrimTop = 0.04f, scrimBottom = 0.20f, photoAlpha = 0.32f),
             shape = TileShape,
             color = Color.Transparent,
             contentColor = Color.White,
@@ -647,7 +647,7 @@ private fun SpecSheet(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = TileShape,
-        color = backgroundAwareColor(MaterialTheme.colorScheme.surfaceBright),
+        color = MaterialTheme.colorScheme.surfaceBright.copy(alpha = 0.32f),
     ) {
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
             rows.forEachIndexed { index, (label, value) ->

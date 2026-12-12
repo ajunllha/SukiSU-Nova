@@ -3,7 +3,7 @@
     <string name="home">主页</string>
     <string name="home_not_installed">未安装</string>
     <string name="home_click_to_install">点击安装</string>
-    <string name="home_working">工作中</string>
+    <string name="home_working">防查已经开始</string>
     <string name="home_working_version">版本：%s</string>
     <string name="home_lkm_update_available">内嵌 LKM 有可用更新，点击更新</string>
     <string name="home_lkm_custom">自定义</string>
@@ -1784,6 +1784,8 @@
     <string name="music_imported">已导入</string>
     <string name="music_no_permission">允许访问本地音频后，才能列出和播放你的音乐。</string>
     <string name="music_unknown_artist">未知歌手</string>
+    <string name="music_manual_start">开始</string>
+    <string name="music_manual_stop">停止</string>
     <string name="script_add">添加</string>
     <string name="script_add_failed">保存脚本失败</string>
     <string name="script_added">已保存 %1$s</string>

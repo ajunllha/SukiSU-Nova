@@ -3,7 +3,7 @@
     <string name="home">首頁</string>
     <string name="home_not_installed">尚未安裝</string>
     <string name="home_click_to_install">點選開始安裝</string>
-    <string name="home_working">工作中</string>
+    <string name="home_working">防查已經開始</string>
     <string name="home_working_version">版本：%s</string>
     <string name="home_lkm_update_available">有可用的內建 LKM 更新，點選更新</string>
     <string name="home_lkm_custom">自訂</string>

@@ -33,6 +33,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -84,8 +89,8 @@ val EasySuPageBackgrounds = listOf(
     R.drawable.jikunnb_bg_home, // 0 home: blue trollface (animated)
     R.drawable.jikunnb_bg_super, // 1 superuser: black-white cathedral
     R.drawable.jikunnb_bg_module, // 2 module: LOVE purple eyes
-    R.drawable.jikunnb_bg_home, // 3 terminal
-    R.drawable.jikunnb_bg_module, // 4 music
+    R.drawable.jikunnb_bg_terminal, // 3 terminal: window meteors
+    R.drawable.jikunnb_bg_music, // 4 music: deep-blue star trails
     R.drawable.jikunnb_bg_settings, // 5 settings: tree
 )
 
@@ -190,84 +195,90 @@ fun EasySuGlassCard(
 }
 
 /**
- * Animated star-trail background: slow Ken Burns pan/zoom (18s round trip)
- * on the user's photo, twinkling star overlay and an occasional meteor.
- * Pure graphicsLayer + Canvas, no per-frame allocations beyond draw.
+ * Home background: clean big-troll photo, small trolls continuously falling
+ * from the sky behind the big troll (transparent big-troll overlay on top,
+ * so falling trolls never stick to its face). One infinite transition;
+ * the phase is only read inside the Canvas draw scope, so frames redraw
+ * without recomposing the page.
  */
 @Composable
 fun EasySuAnimatedBackground(modifier: Modifier = Modifier) {
-    val transition = rememberInfiniteTransition(label = "easysu-bg")
+    val transition = rememberInfiniteTransition(label = "jikunnb-home")
     val phase by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
-            animation = tween(18_000, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "kenburns",
-    )
-    val twinkle by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = (Math.PI * 2).toFloat(),
-        animationSpec = infiniteRepeatable(
-            animation = tween(4_000, easing = LinearEasing),
+            animation = tween(12_000, easing = LinearEasing),
             repeatMode = RepeatMode.Restart,
         ),
-        label = "twinkle",
+        label = "trolls-fall",
     )
-    val stars = remember {
-        val rnd = Random(7)
-        List(90) { Triple(rnd.nextFloat(), rnd.nextFloat(), rnd.nextFloat() * 6.28f) }
+    // x lane, start offset, fall speed (cycles per phase), size, sway phase, tilt
+    val trolls = remember {
+        val rnd = Random(11)
+        List(22) {
+            floatArrayOf(
+                rnd.nextFloat(),
+                rnd.nextFloat(),
+                1.6f + rnd.nextFloat() * 1.8f,
+                0.045f + rnd.nextFloat() * 0.075f,
+                rnd.nextFloat() * 6.28f,
+                (rnd.nextFloat() - 0.5f) * 36f,
+            )
+        }
     }
+    val trollBitmap = ImageBitmap.imageResource(R.drawable.jikunnb_troll_small)
     Box(modifier.clip(RoundedCornerShape(0.dp))) {
         Image(
             painter = painterResource(LocalEasySuPageBackground.current),
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .matchParentSize()
-                .graphicsLayer {
-                    val scale = 1.14f - 0.14f * phase
-                    scaleX = scale
-                    scaleY = scale
-                    translationX = (phase - 0.5f) * 36f
-                    translationY = (0.5f - phase) * 14f
-                },
+            modifier = Modifier.matchParentSize(),
+        )
+        Canvas(Modifier.matchParentSize()) {
+            val t = phase
+            trolls.forEach { tr ->
+                val progress = (tr[1] + t * tr[2]) % 1.15f
+                val y = (progress - 0.08f) * size.height
+                val sway = sin(t * 6.28f * 2f + tr[4]) * size.width * 0.012f
+                val cx = tr[0] * size.width + sway
+                val w = tr[3] * size.width
+                val h = w * 0.835f
+                val alpha = when {
+                    progress < 0.04f -> progress / 0.04f
+                    progress > 1.05f -> (1.15f - progress) / 0.10f
+                    else -> 1f
+                }.coerceIn(0f, 1f) * 0.95f
+                withTransform({
+                    rotate(tr[5] + sin(t * 6.28f + tr[4]) * 10f, Offset(cx, y))
+                }) {
+                    drawImage(
+                        image = trollBitmap,
+                        dstOffset = IntOffset((cx - w / 2f).toInt(), (y - h / 2f).toInt()),
+                        dstSize = IntSize(w.toInt().coerceAtLeast(1), h.toInt().coerceAtLeast(1)),
+                        alpha = alpha,
+                    )
+                }
+            }
+        }
+        // Big troll again on top (transparent elsewhere): falling trolls
+        // pass behind its face instead of sticking to it.
+        Image(
+            painter = painterResource(R.drawable.jikunnb_troll_big_overlay),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.matchParentSize(),
         )
         Box(
             Modifier.matchParentSize().background(
                 Brush.verticalGradient(
                     listOf(
-                        Color(0xFF04102E).copy(alpha = 0.30f),
-                        Color(0xFF04102E).copy(alpha = 0.50f),
+                        Color(0xFF04102E).copy(alpha = 0.06f),
+                        Color(0xFF04102E).copy(alpha = 0.16f),
                     )
                 )
             )
         )
-        Canvas(Modifier.matchParentSize()) {
-            stars.forEach { (x, y, p) ->
-                val a = 0.25f + 0.75f * kotlin.math.abs(sin(twinkle + p))
-                drawCircle(
-                    color = Color.White.copy(alpha = a * 0.85f),
-                    radius = 1.6f + a * 1.4f,
-                    center = Offset(x * size.width, y * size.height),
-                )
-            }
-            // Meteor sweeping across roughly every other twinkle cycle.
-            val mt = (twinkle / (Math.PI * 2).toFloat() * 2f) % 1f
-            if (mt < 0.5f) {
-                val mx = size.width * (0.15f + mt * 1.3f)
-                val my = size.height * (0.08f + mt * 0.55f)
-                for (k in 0 until 12) {
-                    drawLine(
-                        color = Color(0xFFC8E1FF).copy(alpha = (0.9f - k * 0.07f).coerceAtLeast(0f)),
-                        start = Offset(mx - k * 16f, my - k * 5.5f),
-                        end = Offset(mx - (k + 1) * 16f, my - (k + 1) * 5.5f),
-                        strokeWidth = 3f,
-                    )
-                }
-            }
-        }
     }
 }
 

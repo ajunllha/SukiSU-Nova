@@ -63,10 +63,10 @@ import kotlin.time.Duration.Companion.milliseconds
 private const val EXIT_DURATION_MS = 360
 
 /** StarSU 启动动画版本：A 星轨照片+流星，B 拼图图标+文字。改这里切换。 */
-enum class EasySuSplashVariant { A_STAR_TRAILS, B_COLLAGE_ICON }
+enum class EasySuSplashVariant { A_STAR_TRAILS, B_COLLAGE_ICON, C_BLUR_ICON }
 
 object EasySuSplashConfig {
-    val variant: EasySuSplashVariant = EasySuSplashVariant.A_STAR_TRAILS
+    val variant: EasySuSplashVariant = EasySuSplashVariant.C_BLUR_ICON
 }
 
 @Composable
@@ -108,6 +108,7 @@ fun SplashScreen(
             when (EasySuSplashConfig.variant) {
                 EasySuSplashVariant.A_STAR_TRAILS -> SplashVariantA()
                 EasySuSplashVariant.B_COLLAGE_ICON -> SplashVariantB()
+                EasySuSplashVariant.C_BLUR_ICON -> SplashVariantC()
             }
         }
     }
@@ -320,6 +321,113 @@ private fun SplashVariantB() {
                     text = "鸡坤nb",
                     color = Color.White.copy(alpha = 0.35f),
                     fontSize = 11.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+            }
+        }
+    }
+}
+
+/** C：1463 图模糊压暗作背景 + 中间小图标光圈扩散 + 鸡坤nb/by kaer 上浮。 */
+@Composable
+private fun SplashVariantC() {
+    val bgScale = remember { Animatable(1.12f) }
+    val iconAlpha = remember { Animatable(0f) }
+    val iconScale = remember { Animatable(0.82f) }
+    val textAlpha = remember { Animatable(0f) }
+    val textRise = remember { Animatable(26f) }
+    LaunchedEffect(Unit) {
+        launch { bgScale.animateTo(1.02f, tween(1600, easing = FastOutSlowInEasing)) }
+        launch { iconAlpha.animateTo(1f, tween(550, easing = FastOutSlowInEasing)) }
+        launch {
+            iconScale.animateTo(
+                1f,
+                spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessLow),
+            )
+        }
+        launch {
+            delay(320.milliseconds)
+            launch { textAlpha.animateTo(1f, tween(600, easing = FastOutSlowInEasing)) }
+            textRise.animateTo(0f, tween(600, easing = FastOutSlowInEasing))
+        }
+    }
+    val transition = rememberInfiniteTransition(label = "splash_c")
+    val halo by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(1800, easing = LinearEasing), RepeatMode.Restart),
+        label = "halo",
+    )
+    Box(
+        modifier = Modifier.fillMaxSize().background(Color(0xFF0A26E1)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            painter = painterResource(R.drawable.jikunnb_splash_blur),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer { scaleX = bgScale.value; scaleY = bgScale.value },
+        )
+        Box(
+            modifier = Modifier.fillMaxSize().background(
+                Brush.verticalGradient(
+                    listOf(Color(0xFF04102E).copy(alpha = 0.35f), Color(0xFF04102E).copy(alpha = 0.65f)),
+                ),
+            ),
+        )
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val center = Offset(size.width / 2f, size.height * 0.42f)
+            for (k in 0 until 2) {
+                val p = (halo + k * 0.5f) % 1f
+                drawCircle(
+                    color = Color.White.copy(alpha = (1f - p) * 0.35f),
+                    radius = size.width * (0.20f + p * 0.30f),
+                    center = center,
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3f),
+                )
+            }
+        }
+        Column(
+            modifier = Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Image(
+                painter = painterResource(R.drawable.easysu_splash),
+                contentDescription = stringResource(id = R.string.app_name),
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .graphicsLayer {
+                        scaleX = iconScale.value
+                        scaleY = iconScale.value
+                        alpha = iconAlpha.value
+                    }
+                    .size(128.dp)
+                    .shadow(20.dp, shape = RoundedCornerShape(32.dp), clip = false)
+                    .clip(RoundedCornerShape(32.dp)),
+            )
+            Spacer(modifier = Modifier.height(28.dp))
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.graphicsLayer {
+                    alpha = textAlpha.value
+                    translationY = textRise.value
+                },
+            ) {
+                Text(
+                    text = stringResource(id = R.string.app_name),
+                    color = Color.White,
+                    fontSize = 34.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.sp,
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = "by kaer",
+                    color = Color.White.copy(alpha = 0.7f),
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                 )
             }

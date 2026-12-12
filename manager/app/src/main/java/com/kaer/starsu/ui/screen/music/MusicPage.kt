@@ -38,6 +38,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -136,6 +137,9 @@ fun MusicPage(bottomPadding: Dp) {
     var currentUri by remember { mutableStateOf<String?>(null) }
     val currentIndex = tracks.indexOfFirst { it.uri.toString() == currentUri }
     var isPlaying by remember { mutableStateOf(false) }
+    val entryPlaying by com.kaer.starsu.media.MusicManager.isPlaying.collectAsState()
+    val manualStopped by com.kaer.starsu.media.MusicManager.manualStopped.collectAsState()
+    val anyPlaying = isPlaying || entryPlaying
     var positionMs by remember { mutableLongStateOf(0L) }
     var durationMs by remember { mutableLongStateOf(0L) }
 
@@ -211,6 +215,41 @@ fun MusicPage(bottomPadding: Dp) {
             )
             Button(onClick = { importLauncher.launch(arrayOf("audio/*")) }) {
                 Text(stringResource(R.string.music_import))
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Button(
+                onClick = {
+                    if (anyPlaying) {
+                        runCatching { if (isPlaying) player.pause() }
+                        isPlaying = false
+                        com.kaer.starsu.media.MusicManager.manualStop()
+                    } else if (currentIndex in tracks.indices) {
+                        com.kaer.starsu.media.MusicManager.manualStop()
+                        runCatching { player.start(); isPlaying = true }
+                            .onFailure { playAt(currentIndex) }
+                    } else {
+                        com.kaer.starsu.media.MusicManager.manualStart()
+                    }
+                },
+                modifier = Modifier.fillMaxWidth().height(52.dp),
+            ) {
+                Icon(
+                    if (anyPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp),
+                )
+                Spacer(Modifier.size(8.dp))
+                Text(
+                    stringResource(
+                        if (anyPlaying) R.string.music_manual_stop else R.string.music_manual_start
+                    ),
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Bold,
+                )
             }
         }
         if (!hasPermission) {

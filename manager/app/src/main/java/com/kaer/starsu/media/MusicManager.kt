@@ -25,6 +25,8 @@ object MusicManager : DefaultLifecycleObserver {
     private var player: MediaPlayer? = null
     private var prepared = false
     private var requested = false
+    private val manualStoppedState = MutableStateFlow(false)
+    val manualStopped = manualStoppedState.asStateFlow()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var progressJob: Job? = null
     private var builtinIndex = 0
@@ -48,6 +50,7 @@ object MusicManager : DefaultLifecycleObserver {
 
     fun play() {
         if (!MusicConfig.isMusicEnabled) return
+        manualStoppedState.value = false
         requested = true
         errorState.value = false
         if (player == null) prepare() else if (prepared && foreground) start()
@@ -103,7 +106,7 @@ object MusicManager : DefaultLifecycleObserver {
                     progressJob?.cancel()
                     playingState.value = false
                     positionState.value = 0
-                    if (custom == null && requested && foreground && MusicConfig.isMusicEnabled) {
+                    if (custom == null && requested && !manualStoppedState.value && foreground && MusicConfig.isMusicEnabled) {
                         // Advance the embedded playlist (颜色 -> 命运 -> ...).
                         builtinIndex++
                         val old = player
@@ -140,6 +143,18 @@ object MusicManager : DefaultLifecycleObserver {
         suspendPlayback()
     }
 
+    /** Manual stop: stays stopped (no auto-resume) until manualStart(). */
+    fun manualStop() {
+        manualStoppedState.value = true
+        requested = false
+        suspendPlayback()
+    }
+
+    fun manualStart() {
+        manualStoppedState.value = false
+        play()
+    }
+
     private fun suspendPlayback() {
         progressJob?.cancel()
         if (prepared) runCatching { if (player?.isPlaying == true) player?.pause() }
@@ -170,7 +185,7 @@ object MusicManager : DefaultLifecycleObserver {
     fun updateLooping(looping: Boolean) { runCatching { player?.isLooping = looping } }
 
     fun reload() {
-        val resume = requested || MusicConfig.isAutoPlayEnabled
+        val resume = !manualStoppedState.value && (requested || MusicConfig.isAutoPlayEnabled)
         stop()
         if (MusicConfig.isMusicEnabled && resume && foreground) play()
     }
@@ -182,7 +197,7 @@ object MusicManager : DefaultLifecycleObserver {
     }
 
     override fun onStart(owner: LifecycleOwner) {
-        if (MusicConfig.isMusicEnabled && (requested || MusicConfig.isAutoPlayEnabled)) play()
+        if (MusicConfig.isMusicEnabled && !manualStoppedState.value && (requested || MusicConfig.isAutoPlayEnabled)) play()
     }
 
     override fun onStop(owner: LifecycleOwner) { suspendPlayback() }

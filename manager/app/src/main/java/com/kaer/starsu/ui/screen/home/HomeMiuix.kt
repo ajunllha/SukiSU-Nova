@@ -360,7 +360,7 @@ private fun ActiveStatusCard(
                     Modifier.easySuSeaCard(
                         R.drawable.easysu_card_sea_1,
                         RoundedCornerShape(CardDefaults.CornerRadius),
-                        photoAlpha = 0.88f,
+                        photoAlpha = 0.32f, scrimTop = 0.04f, scrimBottom = 0.20f,
                     )
                 }
             ),
@@ -460,7 +460,7 @@ private fun InactiveStatusCard(
         modifier = Modifier.fillMaxWidth().easySuSeaCard(
             R.drawable.easysu_card_sea_2,
             RoundedCornerShape(CardDefaults.CornerRadius),
-            photoAlpha = 0.88f,
+            photoAlpha = 0.32f, scrimTop = 0.04f, scrimBottom = 0.20f,
         ),
         colors = CardDefaults.defaultColors(color = Color.Transparent),
         onClick = onClick,
@@ -545,6 +545,7 @@ private fun StatsRow(
                         R.drawable.easysu_card_sea_1,
                     )[index % 3],
                     RoundedCornerShape(CardDefaults.CornerRadius),
+                    scrimTop = 0.04f, scrimBottom = 0.20f, photoAlpha = 0.32f,
                 ),
                 colors = CardDefaults.defaultColors(color = Color.Transparent),
                 onClick = onClick,
@@ -589,7 +590,7 @@ private fun SupportLinks(
 
     AppCard(
         modifier = modifier,
-        colors = backgroundAwareCardColors(),
+        colors = CardDefaults.defaultColors(color = colorScheme.surfaceContainer.copy(alpha = 0.32f)),
     ) {
         ArrowPreference(
             title = stringResource(R.string.home_support_title),
@@ -627,7 +628,7 @@ private fun SpecSheet(
 ) {
     AppCard(
         modifier = modifier.fillMaxWidth(),
-        colors = backgroundAwareCardColors(),
+        colors = CardDefaults.defaultColors(color = colorScheme.surfaceContainer.copy(alpha = 0.32f)),
     ) {
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
             rows.forEachIndexed { index, (label, value) ->
