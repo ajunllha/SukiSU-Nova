@@ -145,9 +145,9 @@ private fun SplashVariantA() {
         List(90) { Triple(random.nextFloat(), random.nextFloat(), random.nextFloat()) }
     }
 
-    Box(modifier = Modifier.fillMaxSize().background(Color(0xFF06122E))) {
+    Box(modifier = Modifier.fillMaxSize().background(Color(0xFF0A26E1))) {
         Image(
-            painter = painterResource(R.drawable.easysu_page_bg_1),
+            painter = painterResource(R.drawable.easysu_splash),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier
@@ -159,7 +159,7 @@ private fun SplashVariantA() {
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        listOf(Color.Transparent, Color(0xFF06122E).copy(alpha = 0.55f)),
+                        listOf(Color.Transparent, Color(0xFF0A26E1).copy(alpha = 0.55f)),
                     ),
                 ),
         )
@@ -317,7 +317,7 @@ private fun SplashVariantB() {
                 enter = fadeIn(tween(450, delayMillis = 420, easing = FastOutSlowInEasing)),
             ) {
                 Text(
-                    text = "StarSU",
+                    text = "鸡坤nb",
                     color = Color.White.copy(alpha = 0.35f),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,

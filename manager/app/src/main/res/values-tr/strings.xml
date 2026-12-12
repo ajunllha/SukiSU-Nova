@@ -6,7 +6,7 @@
     <string name="home_working">Çalışıyor</string>
     <string name="home_working_version">Sürüm: %s</string>
     <string name="home_unsupported">Desteklenmiyor</string>
-    <string name="home_unsupported_reason">StarSU şimdilik sadece GKI çekirdeklerini destekliyor</string>
+    <string name="home_unsupported_reason">鸡坤nb şimdilik sadece GKI çekirdeklerini destekliyor</string>
     <string name="home_kernel">Çekirdek Versiyonu</string>
     <string name="home_manager_version">Yönetici sürümü</string>
     <string name="home_fingerprint">Parmak izi</string>
@@ -41,12 +41,12 @@
     <string name="safe_mode">Güvenli mod</string>
     <string name="reboot_to_apply">Değişikliklerin uygulanması için cihazı yeniden başlat</string>
     <string name="module_magisk_conflict">Magisk ile çakışma nedeniyle modüller kullanılamıyor!</string>
-    <string name="home_learn_kernelsu">StarSU\'yu öğrenin</string>
+    <string name="home_learn_kernelsu">鸡坤nb\'yu öğrenin</string>
     <string name="home_learn_kernelsu_url">https://github.com/ajunllha/SukiSU-Nova</string>
-    <string name="home_click_to_learn_kernelsu">StarSU\'nun nasıl kurulacağını ve modüllerin nasıl kullanılacağını öğrenin.</string>
+    <string name="home_click_to_learn_kernelsu">鸡坤nb\'nun nasıl kurulacağını ve modüllerin nasıl kullanılacağını öğrenin.</string>
     <string name="home_support_title">Bizi Destekleyin</string>
-    <string name="home_support_content">StarSU ücretsiz ve açık kaynaklı bir yazılımdır ve her zaman öyle kalacaktır. Ancak bağış yaparak bize destek olduğunuzu gösterebilirsiniz.</string>
-    <string name="about_source_code"><![CDATA[View source code at %1$s<br/><br/>StarSU by kaer]]></string>
+    <string name="home_support_content">鸡坤nb ücretsiz ve açık kaynaklı bir yazılımdır ve her zaman öyle kalacaktır. Ancak bağış yaparak bize destek olduğunuzu gösterebilirsiniz.</string>
+    <string name="about_source_code"><![CDATA[View source code at %1$s<br/><br/>鸡坤nb by kaer]]></string>
     <string name="profile" translatable="false">Uygulama profili</string>
     <string name="profile_default">Varsayılan</string>
     <string name="profile_template">Şablon</string>
@@ -68,7 +68,7 @@
     <string name="require_kernel_version_gki">Çekirdek güncellemesi gerekli.</string>
     <string name="settings_umount_modules_default">Varsayılan olarak modüllerin bağlantısını kes</string>
     <string name="settings_umount_modules_default_summary">Uygulama profilindeki \"Modüllerin bağlantısını kes\" seçeneği için varsayılan değer. Etkinleştirilirse, profil ayarı yapılmamış uygulamalar için modüllerin sistemde yaptığı tüm değişiklikler kaldırılacaktır.</string>
-    <string name="profile_umount_modules_summary">Bu seçeneği etkinleştirmek, StarSU\'nun bu uygulama için modüller tarafından değiştirilen dosyaları geri yüklemesine izin verir.</string>
+    <string name="profile_umount_modules_summary">Bu seçeneği etkinleştirmek, 鸡坤nb\'nun bu uygulama için modüller tarafından değiştirilen dosyaları geri yüklemesine izin verir.</string>
     <string name="profile_selinux_domain">İsim alanı</string>
     <string name="profile_selinux_rules">Kurallar</string>
     <string name="module_update">Güncelle</string>
@@ -122,10 +122,10 @@
     <string name="settings_uninstall_temporary">Geçici olarak kaldır</string>
     <string name="settings_uninstall_permanent">Kalıcı olarak kaldır</string>
     <string name="settings_restore_stock_image">Stok imajı geri yükle</string>
-    <string name="settings_uninstall_temporary_message">StarSU\'yu geçici olarak kaldır, bir sonraki yeniden başlatmadan sonra orijinal durumuna geri yükle.</string>
+    <string name="settings_uninstall_temporary_message">鸡坤nb\'yu geçici olarak kaldır, bir sonraki yeniden başlatmadan sonra orijinal durumuna geri yükle.</string>
     <string name="settings_uninstall">Kaldır</string>
-    <string name="settings_uninstall_permanent_message">StarSU\'yu (root ve tüm modülleri) tamamen ve kalıcı olarak kaldırır</string>
-    <string name="settings_restore_stock_image_message">Stok fabrika imajını geri yükler (eğer yedek varsa), bu işlem genellikle OTA güncellemesinden önce yapılır; StarSU\'yu kaldırmanız gerekiyorsa lütfen \"Kalıcı olarak kaldır\" seçeneğini kullanın.</string>
+    <string name="settings_uninstall_permanent_message">鸡坤nb\'yu (root ve tüm modülleri) tamamen ve kalıcı olarak kaldırır</string>
+    <string name="settings_restore_stock_image_message">Stok fabrika imajını geri yükler (eğer yedek varsa), bu işlem genellikle OTA güncellemesinden önce yapılır; 鸡坤nb\'yu kaldırmanız gerekiyorsa lütfen \"Kalıcı olarak kaldır\" seçeneğini kullanın.</string>
     <string name="flash_success">Flaşlama başarılı</string>
     <string name="selected_lkm">Seçili LKM: %s</string>
     <string name="flashing">Flaşlanıyor</string>
@@ -145,7 +145,7 @@
     <string name="settings_sucompat">Klasik SU komutu</string>
     <string name="settings_sucompat_summary">Uygulama Profilinde Süper Kullanıcı izni verilen uygulamaların /system/bin/su yürütülerek süper kullanıcı kabuğu almasına izin verir; yalnızca yeni işlemler için etkilidir.</string>
     <string name="settings_kernel_umount">çekirdek bağlantısını kes</string>
-    <string name="settings_kernel_umount_summary">StarSU tarafından kontrol edilen çekirdek seviyesinde bağlantı kesme davranışı.</string>
+    <string name="settings_kernel_umount_summary">鸡坤nb tarafından kontrol edilen çekirdek seviyesinde bağlantı kesme davranışı.</string>
     <string name="reboot_soft">Soft restart</string>
     <string name="jailbreak_mode">Jailbreak modu</string>
     <string name="home_jailbreak">Jailbreak</string>
@@ -250,7 +250,7 @@
     <string name="download">İndir</string>
     <string name="download_cancel">İptal</string>
     <string name="download_install">Yükle</string>
-    <string name="profile_flags_desc_no_new_privs">Bu root profili bağlamında StarSU aracılığıyla daha fazla ayrıcalık yükseltmesini engeller.</string>
+    <string name="profile_flags_desc_no_new_privs">Bu root profili bağlamında 鸡坤nb aracılığıyla daha fazla ayrıcalık yükseltmesini engeller.</string>
     <string name="install_force_backup">Stok imaj olarak yedekle</string>
     <string name="install_force_backup_summary">Lütfen seçtiğiniz boot imajının stok imaj olduğundan emin olun</string>
     <string name="settings_check_ci_update">CI güncellemelerini kontrol et</string>
@@ -287,7 +287,7 @@
     <string name="module_repo_update_available">Güncelleme</string>
     <string name="module_repo_installed">Yüklendi</string>
     <string name="module_repo_using_cache">Depo yenilenemedi, en son indirilen kopya gösteriliyor</string>
-    <string name="module_repo_unsupported_schema">Modül deposu daha yeni bir biçim kullanıyor. Lütfen StarSU Yöneticisini güncelleyin.</string>
+    <string name="module_repo_unsupported_schema">Modül deposu daha yeni bir biçim kullanıyor. Lütfen 鸡坤nb Yöneticisini güncelleyin.</string>
     <string name="module_repo_load_failed">Modül deposu yüklenemedi</string>
     <string name="module_repo_empty">Kullanılabilir modül yok</string>
     <string name="module_repo_not_in_index">Bu modül şu anda depo indeksinde yok ve buradan yüklenemez.</string>
@@ -330,11 +330,11 @@
     <string name="settings_selinux_hide_reboot_required">Etkili olması için yeniden başlatın</string>
     <string name="settings_selinux_hide_failed">Hata: %d</string>
     <string name="settings_mount_hide">Şüpheli bağlantıları gizle</string>
-    <string name="settings_mount_hide_summary">İzole edilmiş ve uygulama süreçlerinin /proc bağlantı görünümlerinden StarSU ve modül bağlantı kayıtlarını filtreleyin</string>
+    <string name="settings_mount_hide_summary">İzole edilmiş ve uygulama süreçlerinin /proc bağlantı görünümlerinden 鸡坤nb ve modül bağlantı kayıtlarını filtreleyin</string>
     <string name="settings_mount_hide_reboot_required">Etkili olması için yeniden başlatın</string>
     <string name="settings_mount_hide_failed">Hata: %d</string>
     <string name="settings_sulog">SU Günlüğü</string>
-    <string name="settings_sulog_summary">Root ile ilgili olayları StarSU sulog dosyalarına kaydedin</string>
+    <string name="settings_sulog_summary">Root ile ilgili olayları 鸡坤nb sulog dosyalarına kaydedin</string>
     <string name="feature_status_forced_summary">Bu özellik önyükleme yapılandırması tarafından zorunlu kılınmıştır</string>
     <string name="settings_module_description_max_lines">Maksimum modül açıklaması satır sayısı</string>
     <string name="settings_module_description_max_lines_summary">Bu satır sayısını aşan açıklamalar otomatik olarak katlanacaktır.</string>
@@ -348,7 +348,7 @@
     <string name="install_block_modules_invalid">Modül adları yalnızca harf, rakam ve alt çizgi içerebilir ve her biri en fazla 64 karakter olabilir.</string>
     <string name="settings_adb_root_summary">adbd arka plan hizmetini (daemon) Root yetkileriyle çalıştırın</string>
     <string name="settings_shell_su_adb_only">Shell root erişimini ADB ile sınırlandırın</string>
-    <string name="settings_shell_su_adb_only_summary">Shell\'e root yetkisi verildiğinde ek kontrol: Yalnızca adbd veya bir StarSU root süreci (örn. bir ADB modülü) tarafından başlatılan süreçler bunu kullanabilir; bu da shell ayrıcalıkları elde eden uygulamaların root seviyesine yükselmesini önler</string>
+    <string name="settings_shell_su_adb_only_summary">Shell\'e root yetkisi verildiğinde ek kontrol: Yalnızca adbd veya bir 鸡坤nb root süreci (örn. bir ADB modülü) tarafından başlatılan süreçler bunu kullanabilir; bu da shell ayrıcalıkları elde eden uygulamaların root seviyesine yükselmesini önler</string>
     <string name="menu_sort">Sırala</string>
     <string name="sort_by_name">Uygulama adı</string>
     <string name="sort_by_package_name">Paket adı</string>

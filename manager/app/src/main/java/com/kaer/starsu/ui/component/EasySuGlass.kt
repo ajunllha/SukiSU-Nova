@@ -79,12 +79,14 @@ object EasySuGlass {
  * without repeats. MainScreen remembers the shuffle and provides each
  * page's drawable through [LocalEasySuPageBackground].
  */
+/** 鸡坤nb: fixed background per page, in order. Terminal/music reuse home/module. */
 val EasySuPageBackgrounds = listOf(
-    R.drawable.easysu_page_bg_1, // deep-blue star trails
-    R.drawable.easysu_page_bg_2, // milky way + meteors outside the window
-    R.drawable.easysu_page_bg_3, // black, "No one can replace you"
-    R.drawable.easysu_page_bg_4, // black-and-white milky way with text
-    R.drawable.easysu_page_bg_5, // black, "Connection Lost"
+    R.drawable.jikunnb_bg_home, // 0 home: blue trollface (animated)
+    R.drawable.jikunnb_bg_super, // 1 superuser: black-white cathedral
+    R.drawable.jikunnb_bg_module, // 2 module: LOVE purple eyes
+    R.drawable.jikunnb_bg_home, // 3 terminal
+    R.drawable.jikunnb_bg_module, // 4 music
+    R.drawable.jikunnb_bg_settings, // 5 settings: tree
 )
 
 val LocalEasySuPageBackground = staticCompositionLocalOf { R.drawable.easysu_banner }
@@ -103,9 +105,9 @@ fun EasySuPageBackground(modifier: Modifier = Modifier) {
             Modifier.fillMaxSize().background(
                 Brush.verticalGradient(
                     listOf(
-                        Color(0xFF04102E).copy(alpha = 0.62f),
-                        Color(0xFF04102E).copy(alpha = 0.45f),
-                        Color(0xFF04102E).copy(alpha = 0.72f),
+                        Color(0xFF04102E).copy(alpha = 0.38f),
+                        Color(0xFF04102E).copy(alpha = 0.28f),
+                        Color(0xFF04102E).copy(alpha = 0.55f),
                     )
                 )
             )
@@ -139,7 +141,13 @@ fun Modifier.easySuGradientBorder(shape: RoundedCornerShape): Modifier =
  * soft shadow. Apply to a transparent Surface/AppCard.
  */
 @Composable
-fun Modifier.easySuSeaCard(resId: Int, shape: RoundedCornerShape): Modifier =
+fun Modifier.easySuSeaCard(
+    resId: Int,
+    shape: RoundedCornerShape,
+    scrimTop: Float = 0.10f,
+    scrimBottom: Float = 0.42f,
+    photoAlpha: Float = 1f,
+): Modifier =
     this
         .shadow(
             16.dp, shape, clip = false,
@@ -147,12 +155,12 @@ fun Modifier.easySuSeaCard(resId: Int, shape: RoundedCornerShape): Modifier =
             spotColor = EasySuGlass.Violet.copy(alpha = 0.30f),
         )
         .clip(shape)
-        .paint(painterResource(resId), contentScale = ContentScale.Crop)
+        .paint(painterResource(resId), contentScale = ContentScale.Crop, alpha = photoAlpha)
         .background(
             Brush.verticalGradient(
                 listOf(
-                    Color(0xFF04102E).copy(alpha = 0.18f),
-                    Color(0xFF04102E).copy(alpha = 0.55f),
+                    Color(0xFF04102E).copy(alpha = scrimTop),
+                    Color(0xFF04102E).copy(alpha = scrimBottom),
                 )
             )
         )
@@ -226,6 +234,16 @@ fun EasySuAnimatedBackground(modifier: Modifier = Modifier) {
                     translationY = (0.5f - phase) * 14f
                 },
         )
+        Box(
+            Modifier.matchParentSize().background(
+                Brush.verticalGradient(
+                    listOf(
+                        Color(0xFF04102E).copy(alpha = 0.30f),
+                        Color(0xFF04102E).copy(alpha = 0.50f),
+                    )
+                )
+            )
+        )
         Canvas(Modifier.matchParentSize()) {
             stars.forEach { (x, y, p) ->
                 val a = 0.25f + 0.75f * kotlin.math.abs(sin(twinkle + p))
@@ -281,7 +299,7 @@ fun EasySuHero(modifier: Modifier = Modifier) {
         )
         Column(Modifier.padding(horizontal = 22.dp, vertical = 20.dp)) {
             Text(
-                text = "StarSU",
+                text = "鸡坤nb",
                 color = Color.White,
                 fontSize = 34.sp,
                 fontWeight = FontWeight.Black,
@@ -301,7 +319,7 @@ fun EasySuHero(modifier: Modifier = Modifier) {
                     .padding(horizontal = 14.dp, vertical = 6.dp)
             ) {
                 Text(
-                    text = "StarSU",
+                    text = "鸡坤nb",
                     color = Color.White,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,

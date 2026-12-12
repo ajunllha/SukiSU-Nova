@@ -143,7 +143,6 @@ fun HomePagerMiuix(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        com.kaer.starsu.ui.component.EasySuHero(Modifier.fillMaxWidth().height(132.dp))
                         Box(Modifier.fillMaxWidth().easySuEntrance(1)) {
                             StatusCard(state = state, actions = actions)
                         }
@@ -196,10 +195,11 @@ fun HomePagerMiuix(
                                 AiFeatureBridge.HomeCard(onOpenChat = actions.onOpenAi)
                             }
                         }
-                        Box(Modifier.fillMaxWidth().easySuEntrance(2)) { StatsRow(state = state, actions = actions) }
-                        InfoCard(
+                                    InfoCard(
                             systemInfo = state.systemInfo,
                             showFullStatus = state.showFullStatus,
+                            superuserCount = state.superuserCount ?: -1,
+                            moduleCount = state.moduleCount ?: -1,
                             modifier = Modifier.fillMaxWidth(),
                         )
                         SupportLinks(
@@ -308,12 +308,8 @@ private fun StatusCard(
             actions.onInstallClick()
         }
     }
+    // StarSU: always the horizontal status card.
     when {
-        state.ksuVersion != null && state.homeLayout == HomeLayout.IMMERSIVE -> ImmersiveStatusCardMiuix(
-            state = state,
-            onClick = onClick,
-        )
-
         state.ksuVersion != null -> ActiveStatusCard(state = state, onClick = onClick)
         else -> InactiveStatusCard(
             state = state,
@@ -364,6 +360,7 @@ private fun ActiveStatusCard(
                     Modifier.easySuSeaCard(
                         R.drawable.easysu_card_sea_1,
                         RoundedCornerShape(CardDefaults.CornerRadius),
+                        photoAlpha = 0.88f,
                     )
                 }
             ),
@@ -463,6 +460,7 @@ private fun InactiveStatusCard(
         modifier = Modifier.fillMaxWidth().easySuSeaCard(
             R.drawable.easysu_card_sea_2,
             RoundedCornerShape(CardDefaults.CornerRadius),
+            photoAlpha = 0.88f,
         ),
         colors = CardDefaults.defaultColors(color = Color.Transparent),
         onClick = onClick,
@@ -669,6 +667,8 @@ private fun InfoCard(
     systemInfo: SystemInfo,
     modifier: Modifier = Modifier,
     showFullStatus: Boolean = true,
+    superuserCount: Int = -1,
+    moduleCount: Int = -1,
 ) {
     val selinuxDisplay = when (systemInfo.selinuxStatus) {
         "Enforcing" -> stringResource(R.string.selinux_status_enforcing)
@@ -708,6 +708,8 @@ private fun InfoCard(
                 add(customText(CustomTextKey.HOME_INFO_ZYGISK) to systemInfo.zygiskImplementation)
             }
         }
+        if (superuserCount >= 0) add(stringResource(R.string.superuser) to superuserCount.toString())
+        if (moduleCount >= 0) add(stringResource(R.string.module) to moduleCount.toString())
         add(customText(CustomTextKey.HOME_INFO_DEVICE_MODEL) to systemInfo.deviceModel)
         add(customText(CustomTextKey.HOME_INFO_FINGERPRINT) to systemInfo.fingerprint)
     }

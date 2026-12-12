@@ -124,7 +124,6 @@ fun HomePagerMaterial(
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            com.kaer.starsu.ui.component.EasySuHero(Modifier.fillMaxWidth().height(132.dp))
             Box(Modifier.fillMaxWidth().easySuEntrance(1)) {
                 StatusCard(state = state, actions = actions)
             }
@@ -174,8 +173,7 @@ fun HomePagerMaterial(
             if (state.showAiHomeCard && AiFeatureBridge.isAvailable) {
                 AiFeatureBridge.HomeCard(onOpenChat = actions.onOpenAi)
             }
-            Box(Modifier.fillMaxWidth().easySuEntrance(2)) { StatsRow(state = state, actions = actions) }
-            InfoCard(systemInfo = state.systemInfo, showFullStatus = state.showFullStatus)
+            InfoCard(systemInfo = state.systemInfo, showFullStatus = state.showFullStatus, superuserCount = state.superuserCount ?: -1, moduleCount = state.moduleCount ?: -1)
             SupportLinks(onOpenUrl = actions.onOpenUrl)
             Spacer(
                 Modifier.height(
@@ -282,9 +280,8 @@ private fun StatusCard(
             actions.onInstallClick()
         }
     }
-    if (ksuActive && state.homeLayout == HomeLayout.IMMERSIVE) {
-        ImmersiveStatusCardMaterial(state = state, onClick = onClick)
-    } else if (ksuActive) {
+    // StarSU: always the horizontal status card.
+    if (ksuActive) {
         ActiveStatusCard(state = state, onClick = onClick)
     } else {
         InactiveStatusCard(
@@ -324,7 +321,7 @@ private fun ActiveStatusCard(
                 if (cardImagePainter != null) {
                     Modifier.drawPainterCover(cardImagePainter)
                 } else {
-                    Modifier.easySuSeaCard(R.drawable.easysu_card_sea_1, HeroShape)
+                    Modifier.easySuSeaCard(R.drawable.easysu_card_sea_1, HeroShape, photoAlpha = 0.88f)
                 }
             ),
         color = Color.Transparent,
@@ -413,7 +410,7 @@ private fun InactiveStatusCard(
     val accentColor = MaterialTheme.colorScheme.error
 
     Surface(
-        modifier = Modifier.fillMaxWidth().easySuSeaCard(R.drawable.easysu_card_sea_2, HeroShape),
+        modifier = Modifier.fillMaxWidth().easySuSeaCard(R.drawable.easysu_card_sea_2, HeroShape, photoAlpha = 0.88f),
         color = Color.Transparent,
         contentColor = Color.White,
         shape = HeroShape,
@@ -688,6 +685,8 @@ private fun InfoCard(
     systemInfo: SystemInfo,
     modifier: Modifier = Modifier,
     showFullStatus: Boolean = true,
+    superuserCount: Int = -1,
+    moduleCount: Int = -1,
 ) {
     val selinuxDisplay = when (systemInfo.selinuxStatus) {
         "Enforcing" -> stringResource(R.string.selinux_status_enforcing)
@@ -727,6 +726,8 @@ private fun InfoCard(
                 add(customText(CustomTextKey.HOME_INFO_ZYGISK) to systemInfo.zygiskImplementation)
             }
         }
+        if (superuserCount >= 0) add(stringResource(R.string.superuser) to superuserCount.toString())
+        if (moduleCount >= 0) add(stringResource(R.string.module) to moduleCount.toString())
         add(customText(CustomTextKey.HOME_INFO_DEVICE_MODEL) to systemInfo.deviceModel)
         add(customText(CustomTextKey.HOME_INFO_FINGERPRINT) to systemInfo.fingerprint)
     }

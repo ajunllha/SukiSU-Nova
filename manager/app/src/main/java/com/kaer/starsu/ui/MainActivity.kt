@@ -21,6 +21,7 @@ import androidx.compose.ui.layout.ContentScale
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import androidx.compose.ui.platform.LocalContext
+import com.kaer.starsu.ui.component.EasySuAnimatedBackground
 import com.kaer.starsu.ui.component.EasySuPageBackground
 import com.kaer.starsu.ui.component.EasySuPageBackgrounds
 import com.kaer.starsu.ui.component.LocalEasySuPageBackground
@@ -186,6 +187,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
+        com.kaer.starsu.media.MusicConfig.load(this)
+        com.kaer.starsu.media.MusicManager.init(this)
         if (ThemeTrialManager.isActive(this)) {
             ViewModelProvider(this)[SettingsViewModel::class.java]
                 .restoreThemeTrial(this, taskId)
@@ -652,8 +655,8 @@ fun MainScreen(
         NavigationBadgeState()
     }
     val uiMode = LocalUiMode.current
-    // StarSU: one photo per main page, shuffled on each launch, no repeats.
-    val pageBackgrounds = remember { EasySuPageBackgrounds.shuffled() }
+    // 鸡坤nb: fixed background per page, in order.
+    val pageBackgrounds = EasySuPageBackgrounds
     val hasCustomBackground = true
     val cardAlpha = LocalCardBackgroundAlpha.current
     val surfaceColor = when (uiMode) {
@@ -734,13 +737,14 @@ fun MainScreen(
                         LocalEasySuPageBackground provides pageBackgrounds[page % pageBackgrounds.size]
                     ) {
                         Box(Modifier.fillMaxSize()) {
-                            EasySuPageBackground()
+                            if (page == 0) EasySuAnimatedBackground(Modifier.fillMaxSize()) else EasySuPageBackground()
                             when (page) {
                                 0 -> if (contentReady || isCurrentPage) HomePager(navController, bottomInnerPadding, isCurrentPage)
                                 1 -> if (contentReady || isCurrentPage) SuperUserPager(navController, bottomInnerPadding, isCurrentPage)
                                 2 -> if (contentReady || isCurrentPage) ModulePager(bottomInnerPadding, isCurrentPage)
                                 3 -> if (contentReady || isCurrentPage) com.kaer.starsu.ui.screen.terminal.TerminalPage(bottomInnerPadding)
-                                4 -> if (contentReady || isCurrentPage) SettingPager(navController, bottomInnerPadding, isCurrentPage)
+                                4 -> if (contentReady || isCurrentPage) com.kaer.starsu.ui.screen.music.MusicPage(bottomInnerPadding)
+                                5 -> if (contentReady || isCurrentPage) SettingPager(navController, bottomInnerPadding, isCurrentPage)
                             }
                         }
                     }

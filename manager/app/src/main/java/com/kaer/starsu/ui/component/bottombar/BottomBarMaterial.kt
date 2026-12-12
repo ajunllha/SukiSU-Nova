@@ -44,6 +44,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.outlined.Terminal
@@ -96,6 +98,7 @@ fun BottomBarMaterial(
         MaterialNavItem(CustomTextKey.PAGE_SUPERUSER, Icons.Filled.Shield, Icons.Outlined.Shield, bottomBarIcons["superuser"]),
         MaterialNavItem(CustomTextKey.PAGE_MODULES, Icons.Filled.Extension, Icons.Outlined.Extension, bottomBarIcons["module"]),
         MaterialNavItem(CustomTextKey.PAGE_TERMINAL, Icons.Filled.Terminal, Icons.Outlined.Terminal, bottomBarIcons["terminal"]),
+        MaterialNavItem(CustomTextKey.PAGE_MUSIC, Icons.Filled.MusicNote, Icons.Outlined.MusicNote, bottomBarIcons["music"]),
         MaterialNavItem(CustomTextKey.PAGE_SETTINGS, Icons.Filled.Settings, Icons.Outlined.Settings, bottomBarIcons["setting"])
     )
 
