@@ -19,15 +19,14 @@
     <string name="home_learn_kernelsu">Tudjon meg többet a StarSU-ról</string>
     <string name="home_click_to_learn_kernelsu">Ismerje meg a StarSU telepítését és a modulok használatát</string>
     <string name="home_support_title">Támogasson minket</string>
-    <string name="about_source_code">Tekintse meg a forráskódot a %1$s-on<br/>
-Csatlakozzon a %2$s csatornánkhoz</string>
+    <string name="about_source_code"><![CDATA[View source code at %1$s<br/><br/>StarSU by kaer]]></string>
     <string name="profile_default">Alapértelmezett</string>
     <string name="profile_template">Sablon</string>
     <string name="profile_custom">Egyedi</string>
     <string name="profile_name">Profil neve</string>
     <string name="profile_namespace">Névtér csatlakoztatása</string>
     <string name="profile_namespace_inherited">Örökölt</string>
-    <string name="home_learn_kernelsu_url">https://sukisu.org/guide/</string>
+    <string name="home_learn_kernelsu_url">https://github.com/ajunllha/SukiSU-Nova</string>
     <string name="profile_namespace_individual">Különálló</string>
     <string name="profile_groups">Csoportok</string>
     <string name="profile_capabilities">Jogosultságok</string>

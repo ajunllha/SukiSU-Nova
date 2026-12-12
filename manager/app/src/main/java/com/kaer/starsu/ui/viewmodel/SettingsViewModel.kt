@@ -885,9 +885,6 @@ homePillScale = HomeStatusStyle.coercePillScale(repo.homePillScale),
         }
         val builtinIconIds = setOf(
             BuiltinAppIcons.DEFAULT_ID,
-            BuiltinAppIcons.KERNELSU_ID,
-            BuiltinAppIcons.LOGO_ID,
-            BuiltinAppIcons.ZAKO_ID,
         )
         val exportedIconId = if (repo.appIconId in builtinIconIds) {
             repo.appIconId
@@ -1749,9 +1746,6 @@ homePillScale = if (options.homeCardDisplay) source.homePillScale else null,
         if (options.appIcon) {
             val builtinIconIds = setOf(
                 BuiltinAppIcons.DEFAULT_ID,
-                BuiltinAppIcons.KERNELSU_ID,
-                BuiltinAppIcons.LOGO_ID,
-                BuiltinAppIcons.ZAKO_ID,
             )
             val targetIconId = data.appIconId?.takeIf { it in builtinIconIds }
             if (targetIconId != null) {

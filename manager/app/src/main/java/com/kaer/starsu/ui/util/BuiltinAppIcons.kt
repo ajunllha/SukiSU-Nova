@@ -38,27 +38,6 @@ object BuiltinAppIcons {
             foregroundRes = R.drawable.ic_launcher_foreground,
             aliasClassName = mainActivityName + "AliasDefault",
         ),
-        BuiltinAppIcon(
-            id = KERNELSU_ID,
-            nameRes = R.string.app_icon_builtin_kernelsu,
-            iconRes = R.mipmap.ic_launcher_alt,
-            foregroundRes = R.drawable.ic_launcher_foreground_alt,
-            aliasClassName = mainActivityName + "Alias",
-        ),
-        BuiltinAppIcon(
-            id = LOGO_ID,
-            nameRes = R.string.app_icon_builtin_logo,
-            iconRes = R.mipmap.ic_launcher_logo,
-            foregroundRes = R.drawable.ic_launcher_foreground_logo,
-            aliasClassName = mainActivityName + "AliasLogo",
-        ),
-        BuiltinAppIcon(
-            id = ZAKO_ID,
-            nameRes = R.string.app_icon_builtin_zako,
-            iconRes = R.mipmap.ic_launcher_zako,
-            foregroundRes = R.drawable.ic_launcher_foreground_zako,
-            aliasClassName = mainActivityName + "AliasZako",
-        ),
     )
 
     fun find(id: String?): BuiltinAppIcon = all.firstOrNull { it.id == id } ?: all.first()
@@ -146,6 +125,12 @@ object BuiltinAppIcons {
     }
 
     private fun allAliasClassNames(): List<String> = buildList {
+        // Legacy upstream icon aliases: no longer offered, but disable them
+        // if a previous version enabled one so only the StarSU icon remains.
+        listOf("", "Logo", "Zako").forEach { suffix ->
+            add(mainActivityName + "Alias" + suffix)
+            add(mainActivityName + "Alias" + suffix + "Static")
+        }
         all.forEach { icon ->
             val base = mainActivityName + "Alias" + aliasSuffix(icon)
             add(icon.aliasClassName ?: (mainActivityName + "AliasDefault"))

@@ -45,7 +45,7 @@ import kotlin.random.Random
 import kotlinx.coroutines.delay
 
 /**
- * StarSU Nova star-trail night theme: deep-blue glass over the user's
+ * StarSU star-trail night theme: deep-blue glass over the user's
  * star-trail photo, violet -> pink accents. Token names kept stable.
  */
 object EasySuGlass {
@@ -288,7 +288,7 @@ fun EasySuHero(modifier: Modifier = Modifier) {
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "by kaer · Nova",
+                text = "by kaer",
                 color = EasySuGlass.Muted,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
@@ -301,7 +301,7 @@ fun EasySuHero(modifier: Modifier = Modifier) {
                     .padding(horizontal = 14.dp, vertical = 6.dp)
             ) {
                 Text(
-                    text = "Nova",
+                    text = "StarSU",
                     color = Color.White,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,

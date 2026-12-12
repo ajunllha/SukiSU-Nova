@@ -42,11 +42,11 @@
     <string name="reboot_to_apply">Riavvia per applicare la modifica</string>
     <string name="module_magisk_conflict">I moduli sono disabilitati perché in conflitto con Magisk!</string>
     <string name="home_learn_kernelsu">Scopri StarSU</string>
-    <string name="home_learn_kernelsu_url">https://sukisu.org/guide/</string>
+    <string name="home_learn_kernelsu_url">https://github.com/ajunllha/SukiSU-Nova</string>
     <string name="home_click_to_learn_kernelsu">Scopri come installare StarSU e utilizzare i moduli</string>
     <string name="home_support_title">Supportaci</string>
     <string name="home_support_content">StarSU è, e sempre sarà, gratuito e open source. Puoi comunque mostrarci il tuo apprezzamento facendo una donazione.</string>
-    <string name="about_source_code"><![CDATA[Visualizza il codice sorgente su %1$s<br/>Unisciti al nostro canale %2$s]]></string>
+    <string name="about_source_code"><![CDATA[View source code at %1$s<br/><br/>StarSU by kaer]]></string>
     <string name="profile_name">Nome profilo</string>
     <string name="profile_namespace">Spazio dei nomi del mount</string>
     <string name="profile_namespace_global">Globale</string>

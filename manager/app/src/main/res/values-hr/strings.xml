@@ -43,11 +43,11 @@
     <string name="module_author">Autor</string>
     <string name="module_magisk_conflict">Module su isključene jer je u sukobu sa Magisk-om!</string>
     <string name="home_learn_kernelsu">Naučite StarSU</string>
-    <string name="home_learn_kernelsu_url">https://sukisu.org/guide/</string>
+    <string name="home_learn_kernelsu_url">https://github.com/ajunllha/SukiSU-Nova</string>
     <string name="home_click_to_learn_kernelsu">Naučite kako da instalirate StarSU i da koristite module.</string>
     <string name="home_support_title">Podržite Nas</string>
     <string name="home_support_content">StarSU je i uvijek će biti besplatan i otvorenog koda. Međutim, možete nam pokazati da vam je stalo donacijom.</string>
-    <string name="about_source_code"><![CDATA[Pogledajte izvor na %1$s<br/>Pridružite se našem %2$s kanalu]]></string>
+    <string name="about_source_code"><![CDATA[View source code at %1$s<br/><br/>StarSU by kaer]]></string>
     <string name="profile_default">Zadano</string>
     <string name="profile_template">Šablon</string>
     <string name="profile_custom">Prilagođeno</string>

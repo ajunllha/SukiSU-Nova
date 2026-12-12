@@ -338,7 +338,7 @@ object AiFeatureCatalog : AiFeatureService {
             entry(
                 id = "home",
                 title = "Home",
-                summary = "Dashboard: KernelSU/StarSU status, version warnings, stats, AI assistant card and support links.",
+                summary = "Dashboard: StarSU status, version warnings, stats, AI assistant card and support links.",
                 target = ManagerAiTarget.Tab(BottomBarDestination.Home),
             ),
             entry(
@@ -381,7 +381,7 @@ object AiFeatureCatalog : AiFeatureService {
             entry(
                 id = "module_repo",
                 title = "Module repository",
-                summary = "Browse the KernelSU module registry, search/sort modules, install verified releases and check updates.",
+                summary = "Browse the StarSU module registry, search/sort modules, install verified releases and check updates.",
                 target = ManagerAiTarget.Push(Route.ModuleRepo),
                 supported = a.networkAvailable,
                 reason = NETWORK_REASON,

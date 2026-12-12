@@ -95,7 +95,7 @@ fun ExecuteModuleActionEffect(
 fun saveLog(
     logContent: StringBuilder,
     scope: CoroutineScope,
-    fileNamePrefix: String = "StarSU_Nova_module_action_log",
+    fileNamePrefix: String = "StarSU_module_action_log",
     showMessage: (String) -> Unit
 ): () -> Unit {
     return {

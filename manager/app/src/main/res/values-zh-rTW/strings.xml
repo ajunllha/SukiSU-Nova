@@ -59,11 +59,11 @@
     <string name="reboot_to_apply">將在重新啟動時生效</string>
     <string name="module_magisk_conflict">與 Magisk 發生衝突，無法使用模組功能！</string>
     <string name="home_learn_kernelsu">深入瞭解 StarSU</string>
-    <string name="home_learn_kernelsu_url">https://sukisu.org/zh/guide/</string>
+    <string name="home_learn_kernelsu_url">https://github.com/ajunllha/SukiSU-Nova</string>
     <string name="home_click_to_learn_kernelsu">知曉安裝、使用 StarSU 本體與其模組功能的方法</string>
     <string name="home_support_title">協助發展</string>
     <string name="home_support_content">StarSU 一向以免費與開放原始碼自居，矢志不渝。若想協助我們，可以用小額捐款表達你對專案發展的大力支持。</string>
-    <string name="about_source_code"><![CDATA[前往 %1$s 檢閱原始碼<br/>前往 %2$s 加入頻道]]></string>
+    <string name="about_source_code"><![CDATA[View source code at %1$s<br/><br/>StarSU by kaer]]></string>
     <string name="profile_umount_modules">解除掛載模組功能</string>
     <string name="failed_to_update_app_profile">無法更新「%s」App Profile</string>
     <string name="require_manager_version">需要更新管理工具</string>
@@ -611,7 +611,7 @@
     <string name="sus_maps_warning">重要提示：對於具備完善注入檢測機制的應用，此功能可能無法有效繞過檢測。</string>
     <string name="sus_maps_debug_info">首先通過 ps -enf 查找目標應用的 PID 和 UID，然後檢查 /proc/&lt;pid&gt;/maps 中的相關路徑，並與 /proc/1/mountinfo 中的設備號進行比對以確保一致性。只有當設備號一致時，隱藏映射才能正常工作。</string>
     <string name="icon_switch_title">備選圖標</string>
-    <string name="icon_switch_summary">更換為 KernelSU 圖標</string>
+    <string name="icon_switch_summary">更換為 StarSU 圖標</string>
     <string name="app_icon_title">應用圖示</string>
     <string name="app_icon_summary">選擇內建圖示，或匯入圖示包</string>
     <string name="settings_home_title">首頁頂欄名稱</string>
@@ -643,7 +643,7 @@
     <string name="custom_text_group_page_feature">功能與設定頁面抬頭</string>
     <string name="app_icon_builtin_section">內建圖示</string>
     <string name="app_icon_builtin_default">StarSU</string>
-    <string name="app_icon_builtin_kernelsu">KernelSU</string>
+    <string name="app_icon_builtin_kernelsu">StarSU</string>
     <string name="app_icon_builtin_logo">StarSU 標誌</string>
     <string name="app_icon_import_title">匯入圖示包</string>
     <string name="app_icon_import_summary">支援包含 PNG、WebP 或 JPG 圖示的 ZIP 壓縮檔</string>
@@ -1180,7 +1180,7 @@
     <string name="appearance_overlay_invalid">外觀 JSON 無效：%1$s</string>
     <string name="appearance_overlay_read_failed">無法讀取所選檔案</string>
     <string name="appearance_overlay_write_failed">無法寫入外觀檔案</string>
-    <string name="appearance_overlay_file_name">sukisu-appearance.json</string>
+    <string name="appearance_overlay_file_name">starsu-appearance.json</string>
     <string name="appearance_overlay_presets">預設</string>
     <string name="appearance_overlay_preset_dark_background">深色背景：白色文字</string>
     <string name="appearance_overlay_preset_light_background">淺色背景：黑色文字</string>

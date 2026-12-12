@@ -28,9 +28,9 @@
     <string name="safe_mode">Sikker tilstand</string>
     <string name="reboot_to_apply">Genstart for at tage effekt</string>
     <string name="home_learn_kernelsu">Lær StarSU</string>
-    <string name="home_learn_kernelsu_url">https://sukisu.org/guide/</string>
+    <string name="home_learn_kernelsu_url">https://github.com/ajunllha/SukiSU-Nova</string>
     <string name="home_click_to_learn_kernelsu">Lær hvordan man installerer StarSU og moduler.</string>
-    <string name="about_source_code"><![CDATA[View source code at %1$s<br/>Join our %2$s channel]]></string>
+    <string name="about_source_code"><![CDATA[View source code at %1$s<br/><br/>StarSU by kaer]]></string>
     <string name="profile_default">Standard</string>
     <string name="profile_template">Skabelon</string>
     <string name="profile_namespace">Monter namespace</string>

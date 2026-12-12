@@ -138,11 +138,11 @@
     <string name="reboot_to_apply">重启生效</string>
     <string name="module_magisk_conflict">因与 Magisk 有冲突，所有模块不可用！</string>
     <string name="home_learn_kernelsu">了解 StarSU</string>
-    <string name="home_learn_kernelsu_url">https://sukisu.org/zh/guide/</string>
+    <string name="home_learn_kernelsu_url">https://github.com/ajunllha/SukiSU-Nova</string>
     <string name="home_click_to_learn_kernelsu">了解如何安装 StarSU 以及如何开发模块</string>
     <string name="home_support_title">支持开发</string>
     <string name="home_support_content">StarSU 将保持免费开源，向开发者捐赠以表示支持</string>
-    <string name="about_source_code"><![CDATA[在 %1$s 查看源码<br/>加入我们的 %2$s 频道<br/><br/>图标以特别的形式授权，怡子曰曰绘制，版权明风OuO所有。矢量化图标由本项目提供。]]></string>
+    <string name="about_source_code"><![CDATA[View source code at %1$s<br/><br/>StarSU by kaer]]></string>
     <string name="profile_default">默认</string>
     <string name="profile_template">模板</string>
     <string name="profile_custom">自定义</string>
@@ -795,7 +795,7 @@
     <string name="sus_maps_warning">重要提示：对于具备完善注入检测机制的应用，此功能可能无法有效绕过检测。</string>
     <string name="sus_maps_debug_info">首先通过 ps -enf 查找目标应用的 PID 和 UID，然后检查 /proc/&lt;pid&gt;/maps 中的相关路径，并与 /proc/1/mountinfo 中的设备号进行比对以确保一致性。只有当设备号一致时，隐藏映射才能正常工作。</string>
     <string name="icon_switch_title">备选图标</string>
-    <string name="icon_switch_summary">更换为 KernelSU 图标</string>
+    <string name="icon_switch_summary">更换为 StarSU 图标</string>
     <string name="app_icon_title">应用图标</string>
     <string name="app_icon_summary">选择内置图标，或导入图标包</string>
     <string name="settings_home_title">主页顶栏名称</string>
@@ -896,7 +896,7 @@
     <string name="appearance_overlay_invalid">外观 JSON 无效：%1$s</string>
     <string name="appearance_overlay_read_failed">无法读取所选文件</string>
     <string name="appearance_overlay_write_failed">无法写入外观文件</string>
-    <string name="appearance_overlay_file_name">sukisu-appearance.json</string>
+    <string name="appearance_overlay_file_name">starsu-appearance.json</string>
     <string name="appearance_overlay_presets">预设</string>
     <string name="appearance_overlay_preset_dark_background">深色背景：白色文字</string>
     <string name="appearance_overlay_preset_light_background">浅色背景：黑色文字</string>
@@ -1326,7 +1326,7 @@
     <string name="theme_store_source_invalid">地址无效</string>
     <string name="app_icon_builtin_section">内置图标</string>
     <string name="app_icon_builtin_default">StarSU</string>
-    <string name="app_icon_builtin_kernelsu">KernelSU</string>
+    <string name="app_icon_builtin_kernelsu">StarSU</string>
     <string name="app_icon_builtin_logo">StarSU 标志</string>
     <string name="app_icon_import_title">导入图标包</string>
     <string name="app_icon_import_summary">支持包含 PNG、WebP 或 JPG 图标的 ZIP 压缩包</string>
